@@ -1,0 +1,992 @@
+:root {
+    --red-wine: #7b161d;
+    /* Đỏ rượu vang chủ đạo */
+    --red-deep: #560d12;
+    /* Đỏ rượu đậm khi hover */
+    --cream-card: #faf8f5;
+    /* Nền giấy kem nhạt */
+    --border-soft: #eadadd;
+    /* Viền hồng đỏ cực nhạt */
+    --text-dark: #2c1618;
+    --font-script: "Alex Brush", cursive;
+    --font-serif: "Playfair Display", serif;
+    --font-sans: "Be Vietnam Pro", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* 
+html {
+    scroll-behavior: smooth;
+} */
+
+body {
+    font-family: var(--font-sans);
+    background-color: #f4f1ed;
+    color: var(--text-dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* ==========================================
+   HIỆU ỨNG SCROLL REVEAL (LƯỚT ĐẾN ĐÂU HIỆN ĐẾN ĐÓ)
+   ========================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-32px);
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(32px);
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-zoom {
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.active,
+.reveal-left.active,
+.reveal-right.active,
+.reveal-zoom.active {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+}
+
+.delay-1 {
+    transition-delay: 0.12s;
+}
+
+.delay-2 {
+    transition-delay: 0.24s;
+}
+
+.delay-3 {
+    transition-delay: 0.36s;
+}
+
+.delay-4 {
+    transition-delay: 0.48s;
+}
+
+/* ==========================================
+   1. MÀN HÌNH MỞ THIỆP PHONG BÌ TRẮNG KEM + SÁP ĐỎ
+   ========================================== */
+.envelope-overlay {
+    position: fixed;
+    inset: 0;
+    min-height: 100dvh;
+    background: #ffffff;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px;
+    text-align: center;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    overflow-y: auto;
+}
+
+.envelope-overlay.opened {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.04);
+}
+
+.env-top-sub {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red-wine);
+    margin-bottom: 4px;
+}
+
+.env-names {
+    font-family: var(--font-script);
+    font-size: 3.1rem;
+    color: var(--red-wine);
+    font-weight: normal;
+    line-height: 1.2;
+    margin-bottom: 14px;
+}
+
+/* Khối bao thư mở nắp + 2 ảnh Polaroid */
+.polaroid-envelope {
+    position: relative;
+    width: 310px;
+    margin: 14px auto 24px;
+    padding-top: 222px;
+}
+
+/* Nắp tam giác mở lên phía sau */
+.envelope-flap-back {
+    position: absolute;
+    top: 124px;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(180deg, #e5e0d8 0%, #dcd6cc 100%);
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    border-radius: 6px 6px 0 0;
+    z-index: 1;
+}
+
+/* Cụm 2 ảnh Polaroid xếp chồng */
+.polaroid-stack {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 255px;
+    z-index: 2;
+    pointer-events: none;
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.polaroid-photo {
+    position: absolute;
+    background: #fffdf9;
+    padding: 9px 9px 28px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+    border: 1px solid #ece8e1;
+}
+
+/* Tấm ảnh phụ bên trái */
+.polaroid-back {
+    top: 14px;
+    left: 34px;
+    width: 175px;
+    transform: rotate(-3deg);
+    z-index: 1;
+}
+
+.polaroid-back img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Tấm ảnh chính phía trước */
+.polaroid-front {
+    top: 0;
+    right: 32px;
+    width: 195px;
+    padding-bottom: 14px;
+    transform: rotate(3.5deg);
+    z-index: 2;
+}
+
+.polaroid-front img {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+    display: block;
+}
+
+.polaroid-date {
+    font-family: var(--font-serif);
+    color: var(--red-wine);
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-top: 2px;
+    display: block;
+}
+
+/* Túi bao thư phía trước với đủ 4 nếp gấp */
+.envelope-pocket {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    background: #f4f1ec;
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+    z-index: 3;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pocket-left {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #f5f3ee 0%, #eae6de 100%);
+    clip-path: polygon(0 0, 52% 52%, 0 100%);
+    z-index: 1;
+}
+
+.pocket-right {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(225deg, #f5f3ee 0%, #eae6de 100%);
+    clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+    z-index: 1;
+}
+
+.pocket-bottom {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, #ece8e0 0%, #f5f2ed 100%);
+    clip-path: polygon(0 100%, 40% 45%, 60% 45%, 100% 100%);
+    filter: drop-shadow(0 -2px 3px rgba(0, 0, 0, 0.05));
+    z-index: 2;
+}
+
+/* Nếp gấp nắp tam giác đổ từ 2 góc trên xuống con dấu sáp */
+.pocket-top {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #f8f6f2 0%, #ebe7df 100%);
+    clip-path: polygon(0 0, 100% 0, 50% 44%);
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.12));
+    transform-origin: top center;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    z-index: 3;
+}
+
+/* Con dấu sáp đỏ nằm đè lên đỉnh tam giác */
+.wax-seal-btn {
+    position: relative;
+    z-index: 5;
+    margin-top: -18px;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #9b1c25, #590b10);
+    border: 3px solid #7b161d;
+    color: #f3d689;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 0.74rem;
+    line-height: 1.2;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(89, 11, 16, 0.45);
+    animation: pulseSeal 2s infinite;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+}
+
+@keyframes pulseSeal {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.07);
+    }
+}
+
+/* Hiệu ứng khi bấm Mở Thiệp (bung sáp + lật nắp + rút ảnh) */
+.envelope-overlay.opening .wax-seal-btn {
+    animation: none;
+    transform: scale(0.6);
+    opacity: 0;
+}
+
+.envelope-overlay.opening .pocket-top {
+    transform: rotateX(180deg);
+    opacity: 0.3;
+}
+
+.envelope-overlay.opening .polaroid-stack {
+    transform: translateY(-45px) scale(1.04);
+}
+
+.env-guest-line {
+    margin-top: 6px;
+    font-size: 0.85rem;
+    color: #6b4c4e;
+}
+
+.env-guest-line strong {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--red-wine);
+    display: block;
+}
+
+.env-quote {
+    font-family: var(--font-script);
+    font-size: 2rem;
+    color: var(--red-wine);
+    line-height: 1.25;
+    margin-top: 12px;
+}
+
+/* Tối ưu màn hình mở thiệp vừa khít trên điện thoại & Zalo/Messenger */
+@media (max-width: 600px),
+(max-height: 760px) {
+    .env-top-sub {
+        font-size: 0.78rem;
+        letter-spacing: 2px;
+        margin-bottom: 2px;
+    }
+
+    .env-names {
+        font-size: 2.35rem;
+        margin-bottom: 8px;
+    }
+
+    .polaroid-envelope {
+        transform: scale(0.84);
+        transform-origin: top center;
+        margin: 4px auto -48px;
+    }
+
+    .env-guest-line {
+        font-size: 0.8rem;
+        margin-top: 2px;
+    }
+
+    .env-guest-line strong {
+        font-size: 1.12rem;
+    }
+
+    .env-quote {
+        font-size: 1.65rem;
+        margin-top: 6px;
+    }
+}
+
+/* ==========================================
+   2. KHUNG THIỆP CHÍNH (NỀN TRẮNG - CHỮ ĐỎ RƯỢU)
+   ========================================== */
+.container {
+    max-width: 560px;
+    margin: 0 auto;
+    background: #ffffff;
+    box-shadow: 0 0 35px rgba(0, 0, 0, 0.06);
+    position: relative;
+}
+
+header {
+    text-align: center;
+    padding: 45px 20px 35px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+header p.sub {
+    font-family: var(--font-serif);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    color: var(--red-wine);
+}
+
+header h1 {
+    font-family: var(--font-script);
+    font-size: 3.4rem;
+    color: var(--red-wine);
+    margin: 8px 0 18px;
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.hero-photo-wrap {
+    width: 100%;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(123, 22, 29, 0.12);
+}
+
+.hero-photo-wrap img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    display: block;
+}
+
+header .date-line {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 6px 24px;
+    border-top: 1px solid var(--red-wine);
+    border-bottom: 1px solid var(--red-wine);
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    letter-spacing: 3px;
+    color: var(--red-wine);
+    font-weight: 600;
+}
+
+section {
+    padding: 45px 24px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-soft);
+    position: relative;
+    overflow: hidden;
+}
+
+.section-sub {
+    font-family: var(--font-serif);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #9e6b6f;
+    font-weight: 600;
+}
+
+h2 {
+    font-family: var(--font-script);
+    font-size: 3rem;
+    color: var(--red-wine);
+    margin: 4px 0 18px;
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+/* HAI GIA ĐÌNH & TRÂN TRỌNG KÍNH MỜI */
+.families-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 28px;
+    font-size: 0.88rem;
+    border-bottom: 1px dashed var(--border-soft);
+    padding-bottom: 22px;
+}
+
+.family-col h4 {
+    font-family: var(--font-serif);
+    color: var(--red-wine);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+}
+
+.family-col p {
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.family-col small {
+    display: block;
+    color: #6e5557;
+    font-size: 0.78rem;
+    margin-top: 4px;
+}
+
+.couple-intro {
+    font-family: var(--font-serif);
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: var(--red-wine);
+    margin: 10px 0;
+}
+
+.couple-intro span {
+    font-family: var(--font-script);
+    font-size: 2.3rem;
+    color: #9e6b6f;
+    margin: 0 8px;
+    font-weight: normal;
+}
+
+/* KHUNG TRÂN TRỌNG KÍNH MỜI */
+.invite-frame {
+    margin-top: 24px;
+    padding: 26px 18px;
+    background: var(--cream-card);
+    border: 1px solid #dfc5c8;
+    outline: 1px solid rgba(123, 22, 29, 0.15);
+    outline-offset: -6px;
+    border-radius: 4px;
+}
+
+.invite-frame .label {
+    font-family: var(--font-serif);
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    font-size: 0.8rem;
+    color: var(--red-wine);
+    font-weight: 600;
+}
+
+.invite-frame .guest-name {
+    font-family: var(--font-serif);
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--red-wine);
+    margin: 6px 0;
+}
+
+.invite-frame p.desc {
+    font-size: 0.88rem;
+    color: #573d3f;
+}
+
+/* SỰ KIỆN 2 NGÀY ĐỘC LẬP & CHIA 2 BÊN TIỆC CƯỚI */
+.event-box {
+    background: #ffffff;
+    border: 1px solid var(--border-soft);
+    border-top: 3px solid var(--red-wine);
+    border-radius: 6px;
+    padding: 24px 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 16px rgba(123, 22, 29, 0.04);
+}
+
+.event-badge {
+    display: inline-block;
+    background: #f8ecee;
+    color: var(--red-wine);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.event-box h3 {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    color: var(--red-wine);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.event-time {
+    font-weight: 600;
+    font-size: 0.98rem;
+    color: var(--text-dark);
+}
+
+.event-lunar {
+    font-style: italic;
+    font-size: 0.84rem;
+    color: #7a5c5e;
+    margin-bottom: 10px;
+}
+
+.event-place {
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+}
+
+/* Chia 2 bên Nhà Gái - Nhà Trai trong cùng 1 khung Tiệc Cưới */
+.party-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border-soft);
+}
+
+.party-side {
+    padding: 4px 6px;
+}
+
+.party-side:first-child {
+    border-right: 1px dashed var(--border-soft);
+    padding-right: 12px;
+}
+
+.party-side h4 {
+    font-family: var(--font-serif);
+    color: var(--red-wine);
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+
+.party-side .side-time {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+}
+
+.party-side .side-place {
+    font-size: 0.84rem;
+    color: #4a2c2f;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 9px 22px;
+    background: var(--red-wine);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 1px solid var(--red-wine);
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.btn:hover {
+    background: var(--red-deep);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-sm {
+    padding: 7px 14px;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 400px) {
+    .party-split {
+        grid-template-columns: 1fr;
+    }
+
+    .party-side:first-child {
+        border-right: none;
+        border-bottom: 1px dashed var(--border-soft);
+        padding-right: 6px;
+        padding-bottom: 14px;
+    }
+}
+
+/* ĐẾM NGƯỢC */
+.countdown-wrap {
+    background: var(--cream-card);
+    color: var(--red-wine);
+    padding: 38px 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.countdown-wrap h3 {
+    font-family: var(--font-script);
+    font-size: 2.8rem;
+    color: var(--red-wine);
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.countdown-sub {
+    font-family: var(--font-serif);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    color: #6e4e50;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.time-box {
+    width: 68px;
+    padding: 10px 4px;
+    border: 1px solid #dfc5c8;
+    background: #ffffff;
+    border-radius: 6px;
+    box-shadow: 0 3px 10px rgba(123, 22, 29, 0.05);
+}
+
+.time-box span {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--red-wine);
+    line-height: 1.1;
+}
+
+.time-box small {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    color: #7a5c5e;
+}
+
+/* ALBUM ẢNH CƯỚI */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.gallery-item {
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 195px;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+}
+
+.gallery-item img:hover {
+    transform: scale(1.04);
+}
+
+/* MỪNG CƯỚI ONLINE (POPUP QR) */
+.gift-box-card {
+    background: #ffffff;
+    border: 1px solid #dfc5c8;
+    padding: 28px 20px;
+    border-radius: 6px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(35, 10, 12, 0.82);
+    z-index: 1500;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 28px 20px;
+    border-radius: 8px;
+    max-width: 380px;
+    width: 100%;
+    text-align: center;
+    border: 1px solid var(--red-wine);
+    position: relative;
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.6rem;
+    cursor: pointer;
+    color: var(--red-wine);
+}
+
+.modal-content img {
+    width: 210px;
+    height: 210px;
+    margin: 12px 0;
+    border: 1px solid #eee;
+    border-radius: 6px;
+}
+
+/* Bố cục 2 mã QR Chú Rể & Cô Dâu */
+.modal-content.qr-modal-wide {
+    max-width: 520px;
+    max-height: 88dvh;
+    overflow-y: auto;
+}
+
+.qr-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.qr-card {
+    background: var(--cream-card);
+    border: 1px solid #e0c7ca;
+    border-radius: 6px;
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.qr-role {
+    font-family: var(--font-serif);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--red-wine);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.qr-card img {
+    width: 165px;
+    height: 165px;
+    margin: 10px 0;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.qr-bank {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--red-wine);
+}
+
+.qr-name {
+    font-size: 0.8rem;
+    color: #4a2c2f;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 460px) {
+    .qr-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* SỔ LƯU BÚT & XÁC NHẬN THAM DỰ */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+    margin-top: 15px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e0c7ca;
+    border-radius: 4px;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    background: #ffffff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--red-wine);
+}
+
+.wish-list {
+    margin-top: 25px;
+    max-height: 360px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+
+.wish-item {
+    background: var(--cream-card);
+    padding: 14px;
+    border-radius: 4px;
+    border-left: 3px solid var(--red-wine);
+}
+
+.wish-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--red-wine);
+    margin-bottom: 4px;
+}
+
+.badge {
+    font-size: 0.72rem;
+    background: #f5e6e8;
+    color: var(--red-wine);
+    padding: 2px 8px;
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+/* FOOTER */
+footer {
+    background: var(--cream-card);
+    color: var(--red-wine);
+    text-align: center;
+    padding: 40px 20px;
+}
+
+footer h2 {
+    color: var(--red-wine);
+    font-size: 2.8rem;
+    margin-bottom: 6px;
+}
+
+/* NÚT NHẠC */
+.music-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: var(--red-wine);
+    border: 2px solid var(--red-wine);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    z-index: 999;
+    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.music-btn.playing {
+    animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}

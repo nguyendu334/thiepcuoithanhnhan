@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thiệp Cưới Online - Thế Thắng &amp; Thanh Nhàn</title>
+    <!-- BỘ FONT CHUẨN TIẾNG VIỆT SANG TRỌNG -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <meta
+      property="og:title"
+      content="Thiệp Cưới Online - Thế Thắng & Thanh Nhàn"
+    />
+    <meta
+      property="og:description"
+      content="Trân trọng kính mời Quý khách đến dự lễ thành hôn của chúng tôi (16 & 17.01.2027)"
+    />
+    <meta
+      property="og:image"
+      content="https://ten-mien-cua-ban.netlify.app/images/anh-bia.jpg"
+    />
+  </head>
+  <body>
+    <!-- MÀN HÌNH MỞ THIỆP PHONG BÌ TRẮNG KEM & SÁP ĐỎ -->
+    <div class="envelope-overlay" id="envelopeOverlay">
+      <p class="env-top-sub">We're Getting Married!</p>
+      <h2 class="env-names">Thế Thắng &amp; Thanh Nhàn</h2>
+
+      <div class="polaroid-envelope">
+        <!-- NẮP BAO THƯ TAM GIÁC MỞ LÊN PHÍA SAU -->
+        <div class="envelope-flap-back"></div>
+
+        <!-- 2 TẤM ẢNH POLAROID XẾP CHỒNG LỆCH NHAU -->
+        <div class="polaroid-stack">
+          <!-- Tấm ảnh thứ 2 nằm lót phía sau bên trái -->
+          <div class="polaroid-photo polaroid-back">
+            <img
+              src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80"
+              alt="Ảnh cưới phụ"
+            />
+          </div>
+          <!-- Tấm ảnh chính phía trước (xoay nhẹ & có ngày tháng) -->
+          <div class="polaroid-photo polaroid-front">
+            <img
+              src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80"
+              alt="Ảnh cưới bìa"
+            />
+            <div class="polaroid-date">17.01.2027</div>
+          </div>
+        </div>
+
+        <div class="envelope-pocket">
+          <div class="pocket-left"></div>
+          <div class="pocket-right"></div>
+          <div class="pocket-bottom"></div>
+          <div class="pocket-top"></div>
+          <button class="wax-seal-btn" id="openCardBtn">Mở<br />Thiệp</button>
+        </div>
+      </div>
+
+      <div class="env-guest-line">
+        <span>Trân trọng kính mời:</span>
+        <strong id="envGuestName">Quý Khách</strong>
+      </div>
+
+      <p class="env-quote">We can't wait to<br />celebrate with you</p>
+    </div>
+
+    <!-- NHẠC NỀN -->
+    <audio id="bgMusic" loop preload="auto">
+      <source src="./music/1.mp3" type="audio/mpeg" />
+    </audio>
+    <button class="music-btn" id="musicToggle" title="Bật/Tắt nhạc">🎵</button>
+
+    <!-- POPUP MỪNG CƯỚI QR -->
+    <!-- POPUP MỪNG CƯỚI QR (2 VỢ CHỒNG) -->
+    <div class="modal" id="qrModal">
+      <div class="modal-content qr-modal-wide">
+        <span class="modal-close" id="closeQrModal">&times;</span>
+        <h3
+          style="
+            font-family: var(--font-serif);
+            color: var(--red-wine);
+            font-size: 1.5rem;
+          "
+        >
+          Hộp Mừng Cưới
+        </h3>
+        <p style="font-size: 0.85rem; color: #555; margin-top: 4px">
+          Quét mã QR hoặc sao chép số tài khoản để gửi quà mừng đến cô dâu chú
+          rể
+        </p>
+
+        <div class="qr-grid">
+          <!-- TÀI KHOẢN CHÚ RỂ -->
+          <div class="qr-card">
+            <span class="qr-role">Mừng Cưới Chú Rể</span>
+            <img
+              src="https://img.vietqr.io/image/MB-0010102529999-compact2.png?accountName=NGUYEN%20THE%20THANG"
+              alt="QR Chú Rể"
+            />
+            <p class="qr-bank">MB Bank - 0987654321</p>
+            <p class="qr-name">NGUYEN THE THANG</p>
+            <button
+              type="button"
+              class="btn btn-sm copy-stk-btn"
+              data-stk="0987654321"
+            >
+              Sao chép STK
+            </button>
+          </div>
+
+          <!-- TÀI KHOẢN CÔ DÂU -->
+          <div class="qr-card">
+            <span class="qr-role">Mừng Cưới Cô Dâu</span>
+            <img
+              src="https://img.vietqr.io/image/VCB-0123456789-compact2.png?accountName=THANH%20NHAN"
+              alt="QR Cô Dâu"
+            />
+            <p class="qr-bank">Vietcombank - 0123456789</p>
+            <p class="qr-name">PHAN THI THANH NHAN</p>
+            <button
+              type="button"
+              class="btn btn-sm copy-stk-btn"
+              data-stk="0123456789"
+            >
+              Sao chép STK
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIGHTBOX PHÓNG TO ẢNH -->
+    <div class="modal" id="lightbox">
+      <span
+        class="modal-close"
+        id="lightboxClose"
+        style="color: #fff; top: 20px; right: 25px; font-size: 2.2rem"
+        >&times;</span
+      >
+      <img
+        id="lightboxImg"
+        src=""
+        alt="Ảnh cưới"
+        style="
+          max-width: 95%;
+          max-height: 85vh;
+          border: 2px solid #fff;
+          border-radius: 6px;
+        "
+      />
+    </div>
+
+    <div class="container">
+      <!-- 1. BANNER CHÍNH -->
+      <header>
+        <p class="sub reveal">We're Getting Married!</p>
+        <h1 class="reveal delay-1">Thế Thắng &amp; Thanh Nhàn</h1>
+        <div class="hero-photo-wrap reveal-zoom delay-2">
+          <img
+            src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
+            alt="Thế Thắng & Thanh Nhàn"
+          />
+        </div>
+        <div class="date-line reveal delay-3">16 &amp; 17 . 01 . 2027</div>
+      </header>
+
+      <!-- 2. HAI GIA ĐÌNH & TRÂN TRỌNG KÍNH MỜI -->
+      <section>
+        <div class="families-grid">
+          <div class="family-col reveal-left">
+            <h4>Nhà Trai</h4>
+            <p>Ông Nguyễn Văn A<br />Bà Trần Thị B</p>
+            <small>TT Lim, Tiên Du, Bắc Ninh</small>
+          </div>
+          <div class="family-col reveal-right">
+            <h4>Nhà Gái</h4>
+            <p>Ông Lê Văn C<br />Bà Phạm Thị D</p>
+            <small>TDP Duệ Bao, Tiên Du, Bắc Ninh</small>
+          </div>
+        </div>
+
+        <p class="section-sub reveal">Lễ Thành Hôn</p>
+        <div class="couple-intro reveal delay-1">
+          Thế Thắng <span>&amp;</span> Thanh Nhàn
+        </div>
+
+        <!-- KHUNG TRÂN TRỌNG KÍNH MỜI TÊN KHÁCH -->
+        <div class="invite-frame reveal-zoom delay-2">
+          <div class="label">Trân Trọng Kính Mời</div>
+          <div class="guest-name" id="guestDisplay">Quý Khách</div>
+          <p class="desc">
+            Đến dự bữa cơm thân mật và chung vui cùng gia đình chúng tôi trong
+            ngày trọng đại.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. THÔNG TIN TIỆC CƯỚI & LỄ THÀNH HÔN (2 NGÀY KHÁC NHAU) -->
+      <!-- 3. THÔNG TIN TIỆC CƯỚI (GỘP 1 KHUNG) & LỄ THÀNH HÔN -->
+      <section style="background: var(--cream-card)">
+        <p class="section-sub reveal">Wedding Events</p>
+        <h2 class="reveal delay-1">Thời Gian &amp; Địa Điểm</h2>
+
+        <!-- KHUNG 1: TIỆC CƯỚI (NHÀ GÁI & NHÀ TRAI CHUNG 1 KHUNG) -->
+        <div class="event-box reveal-left">
+          <span class="event-badge">Ngày 1 • Tiệc Mời Khách</span>
+          <h3>Tiệc Cưới Chung Vui</h3>
+          <p class="event-time">Thứ Bảy, 16/01/2027</p>
+          <p class="event-lunar">(Tức ngày 09 tháng 12 năm Bính Ngọ)</p>
+
+          <div class="party-split">
+            <!-- BÊN TRÁI: NHÀ GÁI -->
+            <div class="party-side">
+              <h4>Nhà Gái</h4>
+              <p class="side-time">16:30</p>
+              <p class="side-place">
+                <strong>Tư gia nhà gái</strong><br />
+                TDP Duệ Bao, Tiên Du, Bắc Ninh
+              </p>
+              <a
+                href="https://maps.google.com"
+                target="_blank"
+                class="btn btn-sm"
+                >Chỉ Đường</a
+              >
+            </div>
+
+            <!-- BÊN PHẢI: NHÀ TRAI -->
+            <div class="party-side">
+              <h4>Nhà Trai</h4>
+              <p class="side-time">10:30</p>
+              <p class="side-place">
+                <strong>Tư gia nhà trai</strong><br />
+                TT Lim, Tiên Du, Bắc Ninh
+              </p>
+              <a
+                href="https://maps.google.com"
+                target="_blank"
+                class="btn btn-sm"
+                >Chỉ Đường</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- KHUNG 2: LỄ THÀNH HÔN -->
+        <div class="event-box reveal-right" style="margin-bottom: 0">
+          <span class="event-badge">Ngày 2 • Nghi Lễ Chính Thức</span>
+          <h3>Lễ Thành Hôn</h3>
+          <p class="event-time">09:00 • Chủ Nhật, 17/01/2027</p>
+          <p class="event-lunar">(Tức ngày 10 tháng 12 năm Bính Ngọ)</p>
+          <p class="event-place">
+            <strong>Tư Gia Nhà Trai</strong><br />TT Lim, Tiên Du, Bắc Ninh
+          </p>
+        </div>
+      </section>
+
+      <!-- ĐẾM NGƯỢC THÔNG MINH -->
+      <div class="countdown-wrap">
+        <h3 class="reveal">Đếm Ngược Hạnh Phúc</h3>
+        <p class="countdown-sub reveal delay-1" id="countdownTitle">
+          Đến Tiệc Cưới (16/01/2027)
+        </p>
+        <div class="countdown reveal-zoom delay-2" id="countdown">
+          <div class="time-box">
+            <span id="days">00</span><small>Ngày</small>
+          </div>
+          <div class="time-box">
+            <span id="hours">00</span><small>Giờ</small>
+          </div>
+          <div class="time-box">
+            <span id="minutes">00</span><small>Phút</small>
+          </div>
+          <div class="time-box">
+            <span id="seconds">00</span><small>Giây</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. ALBUM ẢNH CƯỚI (LƯỚT ĐẾN ĐÂU TẢI VÀ HIỆN ĐẾN ĐÓ) -->
+      <section>
+        <p class="section-sub reveal">Our Memories</p>
+        <h2 class="reveal delay-1">Album Ảnh Cưới</h2>
+        <div class="gallery-grid" id="galleryGrid">
+          <div class="gallery-item reveal-zoom">
+            <img
+              src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80"
+              alt="Ảnh cưới 1"
+              loading="lazy"
+            />
+          </div>
+          <div class="gallery-item reveal-zoom delay-1">
+            <img
+              src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80"
+              alt="Ảnh cưới 2"
+              loading="lazy"
+            />
+          </div>
+          <div class="gallery-item reveal-zoom delay-1">
+            <img
+              src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80"
+              alt="Ảnh cưới 3"
+              loading="lazy"
+            />
+          </div>
+          <div class="gallery-item reveal-zoom delay-2">
+            <img
+              src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=600&q=80"
+              alt="Ảnh cưới 4"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. HỘP MỪNG CƯỚI -->
+      <section style="background: var(--cream-card)">
+        <div class="gift-box-card reveal">
+          <p class="section-sub">Wedding Gift</p>
+          <h2>Gửi Mừng Cưới</h2>
+          <p style="font-size: 0.88rem; margin-bottom: 16px">
+            Nếu không thể tham dự trực tiếp, bạn có thể gửi lời chúc và quà mừng
+            online đến cô dâu chú rể.
+          </p>
+          <button class="btn" id="openQrBtn">Mở Mã QR Mừng Cưới</button>
+        </div>
+      </section>
+
+      <!-- 6. SỔ LƯU BÚT & XÁC NHẬN THAM DỰ -->
+      <section>
+        <p class="section-sub reveal">R.S.V.P &amp; Wishes</p>
+        <h2 class="reveal delay-1">Sổ Lưu Bút &amp; Xác Nhận</h2>
+        <form id="wishForm" class="reveal delay-2">
+          <input
+            type="text"
+            id="guestName"
+            placeholder="Tên của bạn *"
+            required
+          />
+          <select id="attendance">
+            <option value="Tham dự Tiệc Cưới Nhà Trai (16/01)">
+              Tham dự Tiệc Cưới Nhà Gái (Thứ Bảy, 16/01)
+            </option>
+            <option value="Tham dự Tiệc Cưới Nhà Gái (16/01)">
+              Tham dự Tiệc Cưới Nhà Trai (Thứ Bảy, 16/01)
+            </option>
+            <option value="Tham dự Lễ Thành Hôn (17/01)">
+              Tham dự Lễ Thành Hôn (Chủ Nhật, 17/01)
+            </option>
+            <option value="Tham dự tất cả các buổi">
+              Tham dự đầy đủ cả Tiệc Cưới &amp; Lễ Thành Hôn
+            </option>
+            <option value="Chưa chắc chắn">Đang sắp xếp thời gian</option>
+            <option value="Bận việc">Rất tiếc, tôi bận mất rồi</option>
+          </select>
+          <textarea
+            id="guestMessage"
+            rows="3"
+            placeholder="Viết lời chúc phúc gửi đến cô dâu chú rể *"
+            required
+          ></textarea>
+          <button
+            type="submit"
+            class="btn"
+            id="submitBtn"
+            style="width: 100%; padding: 12px; font-weight: 600"
+          >
+            Gửi Lời Chúc &amp; Xác Nhận
+          </button>
+        </form>
+
+        <div class="wish-list reveal delay-3" id="wishList">
+          <p style="text-align: center; color: #888; font-size: 0.85rem">
+            Đang tải lời chúc...
+          </p>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="reveal">
+        <p
+          style="
+            font-family: var(--font-script);
+            font-size: 2rem;
+            margin-bottom: 6px;
+          "
+        >
+          We can't wait to celebrate with you
+        </p>
+        <h2>Thank You!</h2>
+        <p style="font-size: 0.85rem; color: #6e4e50">
+          Sự hiện diện của Quý khách là niềm vinh hạnh của gia đình chúng tôi.
+        </p>
+      </footer>
+    </div>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
