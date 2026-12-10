@@ -24,7 +24,7 @@ const revealObserver = new IntersectionObserver(
   {
     threshold: 0.12, // Chạm 12% khung hình là bắt đầu chạy hiệu ứng
     rootMargin: "0px 0px -30px 0px",
-  },
+  }
 );
 
 function startScrollAnimations() {
@@ -37,7 +37,7 @@ function startScrollAnimations() {
 const urlParams = new URLSearchParams(window.location.search);
 const invitedGuest = urlParams.get("to");
 if (invitedGuest && invitedGuest.trim() !== "") {
-  const cleanName = invitedGuest.trim();
+  const cleanName = invitedGuest.replace(/[-_]/g, " ").trim();
   document.getElementById("envGuestName").textContent = cleanName;
   document.getElementById("guestDisplay").textContent = cleanName;
   document.getElementById("guestName").value = cleanName;
@@ -104,7 +104,7 @@ function updateCountdown() {
 
   const days = Math.floor(distance / (1000 * 60 * 60 * 24));
   const hours = Math.floor(
-    (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+    (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
   );
   const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
   const seconds = Math.floor((distance % (1000 * 60)) / 1000);
@@ -113,11 +113,11 @@ function updateCountdown() {
   document.getElementById("hours").textContent = String(hours).padStart(2, "0");
   document.getElementById("minutes").textContent = String(minutes).padStart(
     2,
-    "0",
+    "0"
   );
   document.getElementById("seconds").textContent = String(seconds).padStart(
     2,
-    "0",
+    "0"
   );
 }
 updateCountdown();

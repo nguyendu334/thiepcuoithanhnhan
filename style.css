@@ -318,7 +318,7 @@ body {
 }
 
 .envelope-overlay.opening .polaroid-stack {
-    transform: translateY(-45px) scale(1.04);
+    transform: translateY(-15px) scale(1.04);
 }
 
 .env-guest-line {
@@ -421,7 +421,7 @@ header h1 {
 
 .hero-photo-wrap img {
     width: 100%;
-    height: 360px;
+    height: 100%;
     object-fit: cover;
     display: block;
 }
@@ -449,7 +449,7 @@ section {
 
 .section-sub {
     font-family: var(--font-serif);
-    font-size: 0.78rem;
+    font-size: 1rem;
     text-transform: uppercase;
     letter-spacing: 3px;
     color: #9e6b6f;
@@ -466,35 +466,110 @@ h2 {
 }
 
 /* HAI GIA ĐÌNH & TRÂN TRỌNG KÍNH MỜI */
-.families-grid {
+.couple-family-showcase {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.cf-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 15px;
-    margin-bottom: 28px;
-    font-size: 0.88rem;
-    border-bottom: 1px dashed var(--border-soft);
-    padding-bottom: 22px;
+    align-items: center;
+    gap: 16px;
 }
 
-.family-col h4 {
-    font-family: var(--font-serif);
-    color: var(--red-wine);
-    text-transform: uppercase;
-    font-size: 0.85rem;
-    letter-spacing: 1.5px;
-    margin-bottom: 6px;
+/* Khung ảnh hình vòm 2 lớp viền mảnh */
+.arch-frame {
+    position: relative;
+    width: 100%;
+    max-width: 215px;
+    aspect-ratio: 3 / 4.1;
+    margin: 0 auto;
+    padding: 6px;
+    border: 1px solid #c9aeb0;
+    border-radius: 120px 120px 0 0;
+    background: #ffffff;
+    box-shadow: 0 6px 20px rgba(123, 22, 29, 0.06);
 }
 
-.family-col p {
-    font-weight: 500;
-    line-height: 1.6;
-}
-
-.family-col small {
+.arch-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 114px 114px 0 0;
     display: block;
-    color: #6e5557;
-    font-size: 0.78rem;
-    margin-top: 4px;
+}
+
+/* Tên & danh xưng Chú rể / Cô dâu */
+.cf-name-box {
+    text-align: center;
+    padding: 0 6px;
+}
+
+.cf-role {
+    display: block;
+    font-family: var(--font-script);
+    font-size: 1.85rem;
+    color: #8c6265;
+    line-height: 1.1;
+    margin-bottom: 4px;
+}
+
+.cf-person {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 500;
+    color: var(--red-wine);
+    letter-spacing: 0.5px;
+    line-height: 1.25;
+}
+
+/* Khối Nhà trai - Hoa hồng - Nhà gái ở giữa */
+.cf-families {
+    padding: 10px 0;
+    text-align: center;
+}
+
+.cf-family-title {
+    display: block;
+    font-family: var(--font-script);
+    font-size: 2.1rem;
+    color: var(--red-wine);
+    line-height: 1.2;
+    margin-bottom: 4px;
+}
+
+.cf-family-block p {
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    color: var(--text-dark);
+    line-height: 1.65;
+}
+
+.cf-family-block small {
+    display: block;
+    font-size: 0.8rem;
+    color: #7a5c5e;
+    margin-top: 2px;
+}
+
+.cf-rose-divider {
+    margin: 12px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@media (max-width: 380px) {
+    .cf-person {
+        font-size: 1.45rem;
+    }
+
+    .cf-role {
+        font-size: 1.6rem;
+    }
 }
 
 .couple-intro {
@@ -609,7 +684,10 @@ h2 {
 
 .party-side {
     padding: 4px 6px;
-}
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
 
 .party-side:first-child {
     border-right: 1px dashed var(--border-soft);
@@ -637,7 +715,12 @@ h2 {
     color: #4a2c2f;
     margin-bottom: 12px;
     line-height: 1.5;
+    flex: 1;
 }
+
+.party-side .btn {
+    margin-top: auto; /* Ghim nút Chỉ Đường thẳng hàng ngang ở đáy 2 cột */
+  }
 
 .btn-group {
     display: flex;
@@ -760,7 +843,7 @@ h2 {
 
 .gallery-item img {
     width: 100%;
-    height: 195px;
+    height: 100%;
     object-fit: cover;
     display: block;
     cursor: pointer;
@@ -949,16 +1032,63 @@ textarea:focus {
 
 /* FOOTER */
 footer {
-    background: var(--cream-card);
-    color: var(--red-wine);
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 24px 20px 22px;
     text-align: center;
-    padding: 40px 20px;
+    color: var(--red-wine);
+    overflow: hidden;
+    /* Phủ trắng kem đậm ở đáy (0.9) và trong suốt dần lên trên (0.05) */
+    background: linear-gradient(0deg,
+            rgba(247, 227, 227, 0.92) 0%,
+            rgba(243, 200, 200, 0.72) 30%,
+            rgba(255, 255, 255, 0.08) 60%,
+            rgba(255, 255, 255, 0.05) 80%),
+        url("images/18.jpg") center 35% / cover no-repeat;
+}
+
+footer p,
+footer h2 {
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 1px 10px rgba(255, 255, 255, 0.95);
 }
 
 footer h2 {
     color: var(--red-wine);
     font-size: 2.8rem;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
+}
+
+footer p:last-child {
+    color: #3d1d20 !important;
+    font-weight: 500;
+}
+
+/* Căn chỉnh chữ gọn hơn khi xem trên màn hình điện thoại nhỏ */
+@media (max-width: 450px) {
+    footer {
+        padding: 20px 14px 12px;
+    }
+
+    footer p:first-child {
+        font-size: 1.55rem !important;
+        margin-bottom: 2px !important;
+    }
+
+    footer h2 {
+        font-size: 2.2rem;
+        margin-bottom: 2px;
+    }
+
+    footer p:last-child {
+        font-size: 0.78rem !important;
+    }
 }
 
 /* NÚT NHẠC */

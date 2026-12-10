@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
@@ -40,16 +40,13 @@
           <!-- Tấm ảnh thứ 2 nằm lót phía sau bên trái -->
           <div class="polaroid-photo polaroid-back">
             <img
-              src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80"
+              src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80"
               alt="Ảnh cưới phụ"
             />
           </div>
           <!-- Tấm ảnh chính phía trước (xoay nhẹ & có ngày tháng) -->
           <div class="polaroid-photo polaroid-front">
-            <img
-              src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80"
-              alt="Ảnh cưới bìa"
-            />
+            <img src="./images/1.JPG" alt="Ảnh cưới bìa" />
             <div class="polaroid-date">17.01.2027</div>
           </div>
         </div>
@@ -101,36 +98,22 @@
           <div class="qr-card">
             <span class="qr-role">Mừng Cưới Chú Rể</span>
             <img
-              src="https://img.vietqr.io/image/MB-0010102529999-compact2.png?accountName=NGUYEN%20THE%20THANG"
+              src="https://img.vietqr.io/image/Vietinbank-105888817489-compact2.png?accountName=NGUYEN%20THE%20THANG"
               alt="QR Chú Rể"
             />
-            <p class="qr-bank">MB Bank - 0987654321</p>
-            <p class="qr-name">NGUYEN THE THANG</p>
-            <button
-              type="button"
-              class="btn btn-sm copy-stk-btn"
-              data-stk="0987654321"
-            >
-              Sao chép STK
-            </button>
+            <p class="qr-bank">Vietinbank - 105888817489</p>
+            <p class="qr-name">NGUYỄN THẾ THẮNG</p>
           </div>
 
           <!-- TÀI KHOẢN CÔ DÂU -->
           <div class="qr-card">
             <span class="qr-role">Mừng Cưới Cô Dâu</span>
             <img
-              src="https://img.vietqr.io/image/VCB-0123456789-compact2.png?accountName=THANH%20NHAN"
+              src="https://img.vietqr.io/image/Vietinbank-104877933745-compact2.png?accountName=THANH%20NHAN"
               alt="QR Cô Dâu"
             />
-            <p class="qr-bank">Vietcombank - 0123456789</p>
-            <p class="qr-name">PHAN THI THANH NHAN</p>
-            <button
-              type="button"
-              class="btn btn-sm copy-stk-btn"
-              data-stk="0123456789"
-            >
-              Sao chép STK
-            </button>
+            <p class="qr-bank">Vietinbank - 104877933745</p>
+            <p class="qr-name">PHAN THỊ THANH NHÀN</p>
           </div>
         </div>
       </div>
@@ -163,32 +146,122 @@
         <p class="sub reveal">We're Getting Married!</p>
         <h1 class="reveal delay-1">Thế Thắng &amp; Thanh Nhàn</h1>
         <div class="hero-photo-wrap reveal-zoom delay-2">
-          <img
-            src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
-            alt="Thế Thắng & Thanh Nhàn"
-          />
+          <img src="./images/1.JPG" alt="Thế Thắng & Thanh Nhàn" />
         </div>
         <div class="date-line reveal delay-3">16 &amp; 17 . 01 . 2027</div>
       </header>
 
       <!-- 2. HAI GIA ĐÌNH & TRÂN TRỌNG KÍNH MỜI -->
       <section>
-        <div class="families-grid">
-          <div class="family-col reveal-left">
-            <h4>Nhà Trai</h4>
-            <p>Ông Nguyễn Văn A<br />Bà Trần Thị B</p>
-            <small>TT Lim, Tiên Du, Bắc Ninh</small>
+        <!-- GIỚI THIỆU CHÚ RỂ - HAI GIA ĐÌNH - CÔ DÂU -->
+        <div class="couple-family-showcase">
+          <p class="section-sub reveal">Lễ Thành Hôn</p>
+          <!-- HÀNG 1: CHÚ RỂ -->
+          <div class="cf-row reveal-left">
+            <div class="arch-frame">
+              <img src="./images/9.JPG" alt="Chú rể Thế Thắng" />
+            </div>
+            <div class="cf-name-box">
+              <span class="cf-role">Chú rể</span>
+              <h3 class="cf-person">Thế Thắng</h3>
+            </div>
           </div>
-          <div class="family-col reveal-right">
-            <h4>Nhà Gái</h4>
-            <p>Ông Lê Văn C<br />Bà Phạm Thị D</p>
-            <small>TDP Duệ Bao, Tiên Du, Bắc Ninh</small>
-          </div>
-        </div>
 
-        <p class="section-sub reveal">Lễ Thành Hôn</p>
-        <div class="couple-intro reveal delay-1">
-          Thế Thắng <span>&amp;</span> Thanh Nhàn
+          <!-- HÀNG 2: NHÀ TRAI & NHÀ GÁI Ở GIỮA -->
+          <div class="cf-families reveal-zoom">
+            <div class="cf-family-block">
+              <span class="cf-family-title">Nhà trai</span>
+              <p>Ông: Nguyễn Thế Hào</p>
+              <p>Bà: Nguyễn Thị Thạch</p>
+            </div>
+
+            <!-- Hoa văn hoa hồng phân cách ở giữa -->
+            <div class="cf-rose-divider" aria-hidden="true">
+              <svg viewBox="0 0 260 44" width="210" height="36">
+                <line
+                  x1="8"
+                  y1="22"
+                  x2="98"
+                  y2="22"
+                  stroke="#b99c9e"
+                  stroke-width="1"
+                />
+                <line
+                  x1="162"
+                  y1="22"
+                  x2="252"
+                  y2="22"
+                  stroke="#b99c9e"
+                  stroke-width="1"
+                />
+                <!-- Cành lá bên trái -->
+                <path
+                  d="M98,22 Q82,12 72,15 Q82,20 98,22 Z"
+                  fill="none"
+                  stroke="#a68487"
+                  stroke-width="1"
+                />
+                <path
+                  d="M86,22 Q72,30 62,28 Q74,23 86,22 Z"
+                  fill="none"
+                  stroke="#a68487"
+                  stroke-width="1"
+                />
+                <!-- Cành lá bên phải -->
+                <path
+                  d="M162,22 Q178,12 188,15 Q178,20 162,22 Z"
+                  fill="none"
+                  stroke="#a68487"
+                  stroke-width="1"
+                />
+                <path
+                  d="M174,22 Q188,30 198,28 Q186,23 174,22 Z"
+                  fill="none"
+                  stroke="#a68487"
+                  stroke-width="1"
+                />
+                <!-- Bông hồng nét mảnh trung tâm -->
+                <circle
+                  cx="130"
+                  cy="22"
+                  r="14"
+                  fill="none"
+                  stroke="#9e7478"
+                  stroke-width="1.1"
+                />
+                <path
+                  d="M130,13 C135,13 138,17 136,22 C134,27 126,27 124,22 C122,17 127,15 130,17 C133,19 132,23 129,23"
+                  fill="none"
+                  stroke="#9e7478"
+                  stroke-width="1.1"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M119,18 C117,25 122,33 130,33 C138,33 143,25 141,18"
+                  fill="none"
+                  stroke="#9e7478"
+                  stroke-width="1"
+                />
+              </svg>
+            </div>
+
+            <div class="cf-family-block">
+              <span class="cf-family-title">Nhà gái</span>
+              <p>Ông: Phan Văn Ấn</p>
+              <p>Bà: Nguyễn Thị Nhuận</p>
+            </div>
+          </div>
+
+          <!-- HÀNG 3: CÔ DÂU (Tên trái - Ảnh vòm phải) -->
+          <div class="cf-row reveal-right">
+            <div class="cf-name-box">
+              <span class="cf-role">Cô dâu</span>
+              <h3 class="cf-person">Thanh Nhàn</h3>
+            </div>
+            <div class="arch-frame">
+              <img src="./images/10.JPG" alt="Cô dâu Thanh Nhàn" />
+            </div>
+          </div>
         </div>
 
         <!-- KHUNG TRÂN TRỌNG KÍNH MỜI TÊN KHÁCH -->
@@ -202,13 +275,12 @@
         </div>
       </section>
 
-      <!-- 3. THÔNG TIN TIỆC CƯỚI & LỄ THÀNH HÔN (2 NGÀY KHÁC NHAU) -->
-      <!-- 3. THÔNG TIN TIỆC CƯỚI (GỘP 1 KHUNG) & LỄ THÀNH HÔN -->
+      <!-- 3. THÔNG TIN TIỆC CƯỚI & LỄ THÀNH HÔN-->
       <section style="background: var(--cream-card)">
         <p class="section-sub reveal">Wedding Events</p>
         <h2 class="reveal delay-1">Thời Gian &amp; Địa Điểm</h2>
 
-        <!-- KHUNG 1: TIỆC CƯỚI (NHÀ GÁI & NHÀ TRAI CHUNG 1 KHUNG) -->
+        <!-- KHUNG 1: TIỆC CƯỚI-->
         <div class="event-box reveal-left">
           <span class="event-badge">Ngày 1 • Tiệc Mời Khách</span>
           <h3>Tiệc Cưới Chung Vui</h3>
@@ -225,7 +297,7 @@
                 TDP Duệ Bao, Tiên Du, Bắc Ninh
               </p>
               <a
-                href="https://maps.google.com"
+                href="https://maps.app.goo.gl/n1n9xUDay1sYXGL67?g_st=ic"
                 target="_blank"
                 class="btn btn-sm"
                 >Chỉ Đường</a
@@ -238,10 +310,10 @@
               <p class="side-time">10:30</p>
               <p class="side-place">
                 <strong>Tư gia nhà trai</strong><br />
-                TT Lim, Tiên Du, Bắc Ninh
+                Số nhà 35, đường Nguyễn Thiên Tích, Tiên Du, Bắc Ninh
               </p>
               <a
-                href="https://maps.google.com"
+                href="https://maps.app.goo.gl/JfGSJcLowq3HKrWeA?g_st=ic"
                 target="_blank"
                 class="btn btn-sm"
                 >Chỉ Đường</a
@@ -257,12 +329,12 @@
           <p class="event-time">09:00 • Chủ Nhật, 17/01/2027</p>
           <p class="event-lunar">(Tức ngày 10 tháng 12 năm Bính Ngọ)</p>
           <p class="event-place">
-            <strong>Tư Gia Nhà Trai</strong><br />TT Lim, Tiên Du, Bắc Ninh
+            <strong>Tư Gia Nhà Trai</strong><br />Số nhà 35, đường Nguyễn Thiên Tích, Tiên Du, Bắc Ninh
           </p>
         </div>
       </section>
 
-      <!-- ĐẾM NGƯỢC THÔNG MINH -->
+      <!-- ĐẾM NGƯỢC -->
       <div class="countdown-wrap">
         <h3 class="reveal">Đếm Ngược Hạnh Phúc</h3>
         <p class="countdown-sub reveal delay-1" id="countdownTitle">
@@ -284,38 +356,46 @@
         </div>
       </div>
 
-      <!-- 4. ALBUM ẢNH CƯỚI (LƯỚT ĐẾN ĐÂU TẢI VÀ HIỆN ĐẾN ĐÓ) -->
+      <!-- 4. ALBUM ẢNH CƯỚI -->
       <section>
         <p class="section-sub reveal">Our Memories</p>
         <h2 class="reveal delay-1">Album Ảnh Cưới</h2>
         <div class="gallery-grid" id="galleryGrid">
           <div class="gallery-item reveal-zoom">
-            <img
-              src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80"
-              alt="Ảnh cưới 1"
-              loading="lazy"
-            />
+            <img src="./images/16.JPG" alt="Ảnh cưới 1" loading="lazy" />
           </div>
-          <div class="gallery-item reveal-zoom delay-1">
-            <img
-              src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80"
-              alt="Ảnh cưới 2"
-              loading="lazy"
-            />
+          <div class="gallery-item reveal-zoom">
+            <img src="./images/11.JPG" alt="Ảnh cưới 1" loading="lazy" />
           </div>
-          <div class="gallery-item reveal-zoom delay-1">
-            <img
-              src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80"
-              alt="Ảnh cưới 3"
-              loading="lazy"
-            />
+          <div class="gallery-item reveal-zoom">
+            <img src="./images/13.JPG" alt="Ảnh cưới 1" loading="lazy" />
+          </div>
+          <div class="gallery-item reveal-zoom">
+            <img src="./images/12.JPG" alt="Ảnh cưới 1" loading="lazy" />
+          </div>
+          <div class="gallery-item reveal-zoom">
+            <img src="./images/14.JPG" alt="Ảnh cưới 1" loading="lazy" />
+          </div>
+          <div class="gallery-item reveal-zoom">
+            <img src="./images/15.JPG" alt="Ảnh cưới 1" loading="lazy" />
           </div>
           <div class="gallery-item reveal-zoom delay-2">
-            <img
-              src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=600&q=80"
-              alt="Ảnh cưới 4"
-              loading="lazy"
-            />
+            <img src="./images/7.JPG" alt="Ảnh cưới 4" loading="lazy" />
+          </div>
+          <div class="gallery-item reveal-zoom delay-1">
+            <img src="./images/3.JPG" alt="Ảnh cưới 2" loading="lazy" />
+          </div>
+          <div class="gallery-item reveal-zoom">
+            <img src="./images/2.JPG" alt="Ảnh cưới 1" loading="lazy" />
+          </div>
+          <div class="gallery-item reveal-zoom delay-2">
+            <img src="./images/5.JPG" alt="Ảnh cưới 4" loading="lazy" />
+          </div>
+          <div class="gallery-item reveal-zoom delay-2">
+            <img src="./images/17.JPG" alt="Ảnh cưới 4" loading="lazy" />
+          </div>
+          <div class="gallery-item reveal-zoom delay-2">
+            <img src="./images/19.JPG" alt="Ảnh cưới 4" loading="lazy" />
           </div>
         </div>
       </section>
@@ -389,8 +469,7 @@
           style="
             font-family: var(--font-script);
             font-size: 2rem;
-            margin-bottom: 6px;
-          "
+            margin-bottom: 6px;"
         >
           We can't wait to celebrate with you
         </p>
