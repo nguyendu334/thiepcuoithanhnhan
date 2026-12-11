@@ -299,6 +299,6 @@ document.getElementById("openCardBtn").addEventListener("click", () => {
     envelopeOverlay.classList.add("opened");
     setTimeout(startScrollAnimations, 200);
     // Bắt đầu cuộn từ từ sau 1.2 giây kể từ lúc mở thiệp
-    setTimeout(startAutoScroll, 1200);
+    setTimeout(startAutoScroll, 1000);
   }, 550);
 });
